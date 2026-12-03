@@ -1,0 +1,32 @@
+# OS & Editor files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.idea/
+*.iml
+.vscode/
+!.vscode/extensions.json
+
+# Environment & Local Secrets (NEVER commit secrets)
+.env
+.env.*
+!.env.example
+**/application-local.yml
+**/application-local.properties
+**/application-secret*.yml
+**/application-secret*.properties
+
+# Java / Maven
+backend/target/
+backend/.mvn/wrapper/maven-wrapper.jar
+*.class
+*.jar
+*.war
+*.log
+
+# Node / React / Vite
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+npm-debug.log*
