@@ -17,7 +17,9 @@ import com.fintra.dto.category.CategoryResponse;
 import com.fintra.entity.AccountType;
 import com.fintra.entity.CategoryType;
 import com.fintra.repository.AccountRepository;
+import com.fintra.repository.BudgetRepository;
 import com.fintra.repository.CategoryRepository;
+import com.fintra.repository.TransactionRepository;
 import com.fintra.repository.UserRepository;
 import java.math.BigDecimal;
 import java.util.List;
@@ -44,6 +46,12 @@ class AccountsAndCategoriesIntegrationTests {
     private ObjectMapper objectMapper;
 
     @Autowired
+    private BudgetRepository budgetRepository;
+
+    @Autowired
+    private TransactionRepository transactionRepository;
+
+    @Autowired
     private AccountRepository accountRepository;
 
     @Autowired
@@ -54,6 +62,8 @@ class AccountsAndCategoriesIntegrationTests {
 
     @BeforeEach
     void setUp() {
+        budgetRepository.deleteAll();
+        transactionRepository.deleteAll();
         accountRepository.deleteAll();
         categoryRepository.deleteAll();
         userRepository.deleteAll();

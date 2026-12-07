@@ -9,7 +9,9 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import com.fintra.dto.auth.AuthResponse;
 import com.fintra.entity.User;
 import com.fintra.repository.AccountRepository;
+import com.fintra.repository.BudgetRepository;
 import com.fintra.repository.CategoryRepository;
+import com.fintra.repository.TransactionRepository;
 import com.fintra.repository.UserRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -33,6 +35,12 @@ class AuthIntegrationTests {
     private ObjectMapper objectMapper;
 
     @Autowired
+    private BudgetRepository budgetRepository;
+
+    @Autowired
+    private TransactionRepository transactionRepository;
+
+    @Autowired
     private AccountRepository accountRepository;
 
     @Autowired
@@ -43,6 +51,8 @@ class AuthIntegrationTests {
 
     @BeforeEach
     void setUp() {
+        budgetRepository.deleteAll();
+        transactionRepository.deleteAll();
         accountRepository.deleteAll();
         categoryRepository.deleteAll();
         userRepository.deleteAll();

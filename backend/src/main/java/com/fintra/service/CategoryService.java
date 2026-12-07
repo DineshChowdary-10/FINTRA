@@ -8,6 +8,7 @@ import com.fintra.entity.User;
 import com.fintra.exception.ConflictException;
 import com.fintra.exception.ResourceNotFoundException;
 import com.fintra.repository.CategoryRepository;
+import com.fintra.repository.TransactionRepository;
 import com.fintra.repository.UserRepository;
 import java.util.List;
 import org.springframework.stereotype.Service;
@@ -20,10 +21,16 @@ import org.springframework.transaction.annotation.Transactional;
 public class CategoryService {
 
     private final CategoryRepository categoryRepository;
+    private final TransactionRepository transactionRepository;
     private final UserRepository userRepository;
 
-    public CategoryService(CategoryRepository categoryRepository, UserRepository userRepository) {
+    public CategoryService(
+            CategoryRepository categoryRepository,
+            TransactionRepository transactionRepository,
+            UserRepository userRepository
+    ) {
         this.categoryRepository = categoryRepository;
+        this.transactionRepository = transactionRepository;
         this.userRepository = userRepository;
     }
 
@@ -69,6 +76,9 @@ public class CategoryService {
     @Transactional
     public void deleteCategory(Long userId, Long categoryId) {
         Category category = findOwnedCategory(userId, categoryId);
+        if (transactionRepository.existsByCategoryId(categoryId)) {
+            throw new ConflictException("Cannot delete a category that is used by existing transactions");
+        }
         categoryRepository.delete(category);
     }
 
