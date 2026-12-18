@@ -75,9 +75,7 @@ export default function AppLayout({ title, subtitle, children }) {
         </nav>
 
         <div className="topbar-actions">
-          /* {/* <span className={`status-badge ${apiOnline ? 'status-ok' : 'status-pending'}`}>
-            {healthText}
-          </span> */} */
+         
           <button type="button" className="btn-secondary" onClick={logout}>
             <LogOut size={16} />
             <span>Sign Out</span>
