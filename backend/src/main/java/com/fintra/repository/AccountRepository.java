@@ -17,9 +17,7 @@ public interface AccountRepository extends JpaRepository<Account, Long> {
 
     Optional<Account> findByIdAndUserId(Long id, Long userId);
 
-    @Lock(LockModeType.PESSIMISTIC_WRITE)
-    @Query("SELECT a FROM Account a WHERE a.id = :id AND a.user.id = :userId")
-    Optional<Account> findByIdAndUserIdForUpdate(@Param("id") Long id, @Param("userId") Long userId);
-
+  @Query(value = "SELECT * FROM accounts WHERE id = :id AND user_id = :userId FOR UPDATE", nativeQuery = true)
+Optional<Account> findByIdAndUserIdForUpdate(@Param("id") Long id, @Param("userId") Long userId);
     boolean existsByUserIdAndNameIgnoreCase(Long userId, String name);
 }
